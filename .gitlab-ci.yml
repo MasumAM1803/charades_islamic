@@ -1,0 +1,21 @@
+stages:
+  - charades_islamic_android_dev_apk
+
+
+charades_islamic_android_dev_apk: #Job name
+  stage: charades_islamic_android_dev_apk # kind of job
+  before_script:
+    - flutter packages get
+    - flutter clean
+  script:
+    - flutter build apk --release --flavor dev --dart-define=API_SERVER=https://#/api/ --dart-define=APP_NAME="Charades Islamic"
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-dev-release.apk
+  tags:
+    - flutter
+  only:
+    - main
+
+
+
