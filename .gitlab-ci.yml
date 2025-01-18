@@ -8,7 +8,7 @@ charades_islamic_android_dev_apk: #Job name
     - flutter packages get
     - flutter clean
   script:
-    - flutter build apk --release --flavor dev --dart-define=API_SERVER=https://#/api/ --dart-define=APP_NAME="Charades Islamic"
+    - flutter build apk --release --flavor dev --dart-define=APP_NAME="Charades Islamic"
   artifacts:
     paths:
       - build/app/outputs/flutter-apk/app-dev-release.apk

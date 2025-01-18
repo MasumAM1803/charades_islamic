@@ -25,10 +25,16 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
   bool _hasTimerStopped = false;
   bool _hasPassed = false;
   bool _isCorrect = false;
+  bool _hasWon = false; // New state to track if the player has won
+  List<String> _remainingWords = [];
+  String? _currentWord;
 
   @override
   void initState() {
     super.initState();
+
+    // Initialize _remainingWords with the words from the category
+    _remainingWords = List.from(widget.category.words);
 
     gyroscopeEvents.listen((GyroscopeEvent event) {
       if (event.y < -5 && event.x < 0 && event.z < 0) {
@@ -76,22 +82,23 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       ),
     );
 
-    final dynamicWidget = _hasTimerStopped ? elevatedButton : timerWidget;
+    var messageToShow = "Get Ready!";
+    var messageColor = Colors.white;
 
-    var messageToShow = _hasTimerStopped
-        ? "Time Up!!"
-        : _selectRandomWord(widget.category.words);
-
-    var messageColor = _hasTimerStopped ? Colors.red : Colors.white;
-
-    if (_hasPassed) {
+    if (_hasWon) {
+      messageToShow = "You Win!";
+      messageColor = Colors.green;
+    } else if (_hasTimerStopped) {
+      messageToShow = "Time Up!";
+      messageColor = Colors.red;
+    } else if (_hasPassed) {
       messageToShow = "Pass it";
       messageColor = Colors.yellow;
-    }
-
-    if (_isCorrect) {
-      messageToShow = "Correct!!";
+    } else if (_isCorrect) {
+      messageToShow = "Correct!";
       messageColor = Colors.lightGreen;
+    } else {
+      messageToShow = _currentWord ?? _selectRandomWord(context);
     }
 
     final messageWidget = Text(
@@ -110,7 +117,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              dynamicWidget,
+              _hasTimerStopped || _hasWon ? elevatedButton : timerWidget,
               Container(
                 height: 150,
                 width: 850,
@@ -134,36 +141,65 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
   }
 
   void _playAgain(BuildContext context) {
-    Navigator.pop(context);
+    setState(() {
+      _remainingWords = List.from(widget.category.words); // Reset the remaining words
+      _hasTimerStopped = false; // Reset timer state
+      _hasPassed = false; // Reset pass state
+      _isCorrect = false; // Reset correct state
+      _hasWon = false; // Reset win state
+      _currentWord = null; // Clear current word
+    });
   }
 
-  String _selectRandomWord(List<String> words) {
-    final randomGenerator = Random();
-    return words[randomGenerator.nextInt(words.length)];
+  String _selectRandomWord(BuildContext context) {
+    if (_remainingWords.isEmpty) {
+      // Set the win state if no words remain
+      setState(() {
+        _hasWon = true;
+      });
+      return "You Win!";
+    }
+
+    if (_currentWord == null) {
+      final randomGenerator = Random();
+      int randomIndex = randomGenerator.nextInt(_remainingWords.length);
+      _currentWord = _remainingWords[randomIndex];
+    }
+
+    return _currentWord!;
   }
 
   void _processGesture(DragEndDetails details) {
-    if (_hasTimerStopped) return;
+    if (_hasTimerStopped || _hasWon) return;
 
-    if (details.primaryVelocity != null && details.primaryVelocity! > 0) {
-      setState(() {
+    setState(() {
+      if (details.primaryVelocity != null && details.primaryVelocity! > 0) {
+        // Correct gesture
         _isCorrect = true;
         _hasPassed = false;
-      });
-    } else {
-      setState(() {
+      } else {
+        // Pass gesture
         _isCorrect = false;
         _hasPassed = true;
-      });
-    }
+      }
+
+      // Remove the current word from the list
+      if (_currentWord != null) {
+        _remainingWords.remove(_currentWord);
+        _currentWord = null; // Reset current word to select a new one
+      }
+    });
   }
 
   void _showANewWord() {
-    if (_hasTimerStopped) return;
+    if (_hasTimerStopped || _hasWon) return;
 
     setState(() {
       _isCorrect = false;
       _hasPassed = false;
+
+      // Select a new word
+      _currentWord = null;
     });
   }
 }
