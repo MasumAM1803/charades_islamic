@@ -121,7 +121,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
             children: [
               _hasTimerStopped || _hasWon ? elevatedButton : timerWidget,
               Container(
-                height: 360,
+                height: 240,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5.0),
