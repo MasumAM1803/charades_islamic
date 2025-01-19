@@ -32,26 +32,27 @@ class _CharadesGameState extends State<CharadesGameApp> {
         home: Scaffold(
             appBar: AppBar(
               title: Text('Categories',
-                  style: TextStyle(fontSize: 30, color:Colors.white , fontStyle: FontStyle.normal, fontWeight: FontWeight.bold )
+                  style: TextStyle(fontSize: 28, color:Colors.white , fontStyle: FontStyle.normal, fontWeight: FontWeight.bold )
               ),
             ),
             body: GridView.builder(
                 itemCount: _wordCategories.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3),
+                    crossAxisCount: 4),
                 itemBuilder: (BuildContext context, int index) {
                   return GestureDetector(
                       onTap: () {
                         openCategory(_wordCategories[index], context);
                       },
                       child: Container(
-                        decoration: BoxDecoration( borderRadius: BorderRadius.circular(20.0), color: Colors.blue),
+                        decoration: BoxDecoration( borderRadius: BorderRadius.circular(20.0), color: _wordCategories[index].name == 'Aktifitas' ? Colors.green : Colors.blue),
                         height: 50,
                         width: 50,
                         margin: EdgeInsets.all(10.5),
                         alignment: Alignment.center,
                         child: Text('${_wordCategories[index].name}',
-                            style: TextStyle(fontSize: 30, color:Colors.white , fontStyle: FontStyle.normal, fontWeight: FontWeight.bold )
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 26, color:Colors.white , fontStyle: FontStyle.normal, fontWeight: FontWeight.bold)
                         ),
                       ));
                 })));

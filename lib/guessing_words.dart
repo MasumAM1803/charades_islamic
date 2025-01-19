@@ -113,24 +113,25 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       onHorizontalDragEnd: (details) => _goBack(context, details),
       onVerticalDragEnd: _processGesture,
       child: Container(
-        height: 150,
-        width: 850,
+        height: double.infinity,
+        width: double.infinity,
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _hasTimerStopped || _hasWon ? elevatedButton : timerWidget,
               Container(
-                height: 150,
-                width: 850,
+                height: 360,
+                width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5.0),
                   color: Colors.blue,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Center(child: messageWidget),
+                    SizedBox(height: 20),
                     Center(child: messageTotalWidget),
                   ],
                 ),
