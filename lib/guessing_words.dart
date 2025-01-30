@@ -22,6 +22,8 @@ class GuessingWordsWidget extends StatefulWidget {
 }
 
 class _GuessingWordsState extends State<GuessingWordsWidget> {
+  int _readyCountdown = 3;
+  bool _isGameStarted = false;
   bool _hasTimerStopped = false;
   bool _hasPassed = false;
   bool _isCorrect = false;
@@ -32,13 +34,27 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
   Timer? _wordChangeTimer;
   int _totalCorrect = 0;
 
-
   @override
   void initState() {
     super.initState();
 
     // Initialize _remainingWords with the words from the category
     _remainingWords = List.from(widget.category.words);
+
+    // Start a countdown before the game starts
+    Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_readyCountdown > 1) {
+        setState(() {
+          _readyCountdown--;
+        });
+      } else {
+        timer.cancel();
+        setState(() {
+          _isGameStarted = true;
+          _currentWord = _selectRandomWord(context);
+        });
+      }
+    });
 
     gyroscopeEvents.listen((GyroscopeEvent event) {
       if (event.y < -5 && event.x < 0 && event.z < 0) {
@@ -78,7 +94,9 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       ),
     );
 
-    var messageToShow = "Get Ready!";
+    var messageToShowStarted = "Get Ready! $_readyCountdown";
+    var messageColorStarted = Colors.orange;
+    var messageToShow = "Loading...";
     var messageColor = Colors.white;
 
     if (_hasWon) {
@@ -97,6 +115,11 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       messageToShow = _currentWord ?? _selectRandomWord(context);
     }
 
+    final messageStartedWidget = Text(
+      messageToShowStarted,
+      style: TextStyle(color: messageColorStarted, fontSize: 54.0),
+    );
+
     final messageWidget = Text(
       messageToShow,
       style: TextStyle(color: messageColor, fontSize: 54.0),
@@ -108,13 +131,32 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
     )
       : const SizedBox.shrink();
 
-    return GestureDetector(
+    return !_isGameStarted ? // Countdown first, then game
+    Container(
+      height: double.infinity, // Makes the container fill the available height
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5.0),
+        color: Colors.blue,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(child: messageStartedWidget),
+        ],
+      ),
+    )
+    : GestureDetector(
       onDoubleTap: _showANewWord,
       onHorizontalDragEnd: (details) => _goBack(context, details),
       onVerticalDragEnd: _processGesture,
       child: Container(
         height: double.infinity,
         width: double.infinity,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5.0),
+          color: Colors.blue,
+        ),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -159,6 +201,21 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       _hasWon = false;
       _currentWord = null;
       _totalCorrect = 0;
+
+      // Restart the countdown
+      Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (_readyCountdown > 1) {
+          setState(() {
+            _readyCountdown--;
+          });
+        } else {
+          timer.cancel();
+          setState(() {
+            _isGameStarted = true;
+            _currentWord = _selectRandomWord(context);
+          });
+        }
+      });
     });
   }
 
