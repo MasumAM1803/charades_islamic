@@ -57,9 +57,9 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
     });
 
     gyroscopeEvents.listen((GyroscopeEvent event) {
-      if (event.y < -5 && event.x < 0 && event.z < 0) {
+      if (event.y < -10 && event.x < 0 && event.z < 0) {
         _handleCorrectGesture();
-      } else if (event.y > 5 && event.x > 0 && event.z > 0.5) {
+      } else if (event.y > 10 && event.x > 0 && event.z > 1) {
         _handlePassGesture();
       }
     });
@@ -86,6 +86,10 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
         padding: const EdgeInsets.all(8.0),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
+        side: BorderSide(
+          width: 3.0,
+          color: Colors.grey,
+        ),
       ),
       onPressed: () => _playAgain(context),
       child: const Text(
@@ -95,7 +99,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
     );
 
     var messageToShowStarted = "Get Ready! $_readyCountdown";
-    var messageColorStarted = Colors.orange;
+    var messageColorStarted = Colors.amber;
     var messageToShow = "Loading...";
     var messageColor = Colors.white;
 
@@ -117,7 +121,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
 
     final messageStartedWidget = Text(
       messageToShowStarted,
-      style: TextStyle(color: messageColorStarted, fontSize: 54.0),
+      style: TextStyle(color: messageColorStarted, fontSize: 54.0, fontWeight: FontWeight.w900),
     );
 
     final messageWidget = Text(
