@@ -57,9 +57,9 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
     });
 
     gyroscopeEvents.listen((GyroscopeEvent event) {
-      if (event.y < -10 && event.x < 0 && event.z < 0) {
+      if (event.y < -7 && event.x < 0 && event.z < 0) {
         _handleCorrectGesture();
-      } else if (event.y > 10 && event.x > 0 && event.z > 1) {
+      } else if (event.y > 7 && event.x > 0 && event.z > 0.5) {
         _handlePassGesture();
       }
     });
