@@ -78,6 +78,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
         color: Colors.white,
         backgroundColor: Colors.blue,
         fontSize: 54.0,
+        decoration: TextDecoration.none
       ),
     );
 
@@ -94,7 +95,7 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       onPressed: () => _playAgain(context),
       child: const Text(
         "Play Again",
-        style: TextStyle(color: Colors.white, fontSize: 54.0),
+        style: TextStyle(color: Colors.white, fontSize: 54.0, decoration: TextDecoration.none),
       ),
     );
 
@@ -121,17 +122,17 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
 
     final messageStartedWidget = Text(
       messageToShowStarted,
-      style: TextStyle(color: messageColorStarted, fontSize: 54.0, fontWeight: FontWeight.w900),
+      style: TextStyle(color: messageColorStarted, fontSize: 54.0, fontWeight: FontWeight.w900, decoration: TextDecoration.none),
     );
 
     final messageWidget = Text(
       messageToShow,
-      style: TextStyle(color: messageColor, fontSize: 54.0),
+      style: TextStyle(color: messageColor, fontSize: 54.0, decoration: TextDecoration.none),
     );
 
     final messageTotalWidget = (_hasTimerStopped || _hasWon)
       ? Text("Kamu berhasil menebak $_totalCorrect kata",
-        style: const TextStyle(color: Colors.white, fontSize: 20.0),
+        style: const TextStyle(color: Colors.white, fontSize: 20.0, decoration: TextDecoration.none),
     )
       : const SizedBox.shrink();
 
