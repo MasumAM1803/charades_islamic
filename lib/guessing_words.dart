@@ -99,8 +99,9 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
       ),
     );
 
-    var messageToShowStarted = "Get Ready! $_readyCountdown";
+    var messageToShowStarted = "Get Ready!";
     var messageColorStarted = Colors.amber;
+    var countdownToShowStarted = "$_readyCountdown";
     var messageToShow = "Loading...";
     var messageColor = Colors.white;
 
@@ -122,7 +123,12 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
 
     final messageStartedWidget = Text(
       messageToShowStarted,
-      style: TextStyle(color: messageColorStarted, fontSize: 54.0, fontWeight: FontWeight.w900, decoration: TextDecoration.none),
+      style: TextStyle(color: messageColorStarted, fontSize: 58.0, fontWeight: FontWeight.w900, decoration: TextDecoration.none),
+    );
+
+    final countdownStartedWidget = Text(
+      countdownToShowStarted,
+      style: TextStyle(color: Colors.white, fontSize: 64.0, fontWeight: FontWeight.w900, decoration: TextDecoration.none),
     );
 
     final messageWidget = Text(
@@ -148,6 +154,8 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Center(child: messageStartedWidget),
+          SizedBox(height: 12),
+          Center(child: countdownStartedWidget),
         ],
       ),
     )
@@ -174,19 +182,41 @@ class _GuessingWordsState extends State<GuessingWordsWidget> {
                   borderRadius: BorderRadius.circular(5.0),
                   color: Colors.blue,
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: Stack( // Wrap with Stack for precise positioning
                   children: [
-                    Center(child: messageWidget),
-                    SizedBox(height: 20),
-                    Center(child: messageTotalWidget),
+                    Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Center(child: messageWidget),
+                          SizedBox(height: 20),
+                          Center(child: messageTotalWidget),
+                        ],
+                      ),
+                      Align(
+                        alignment: Alignment.bottomRight,
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 6), // Adjust padding as needed
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text(
+                              "Kembali",
+                              style: TextStyle(
+                                fontSize: 22,
+                                color: Colors.white,
+                                decoration: TextDecoration.none,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                   ],
-                ),
-              ),
-            ],
-          ),
+                  ),
+                )
+        ])
         ),
-      ),
+      )
     );
   }
 
